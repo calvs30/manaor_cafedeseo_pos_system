@@ -9,7 +9,7 @@ to easily manage menu items, select quantities, view real-time orders, and calcu
 
 * **Responsive Layout:** Viewable system across different screen sizes.
 * **Dynamic Order Summary:** Real-time updates of selected items, quantities, and individual subtotals without refreshing the page.
-* **JavaScript Architecture:** Built entirely with standard, beginner-friendly DOM manipulation methods.
+* **JavaScript Architecture:** Built entirely with simple, logical javascripts for dynamic order handling.
 * **Modern UI Styling:** Styled with Tailwind CSS using dark emerald theme and integrated with Ionicons for clear visual cues.
 
 ---

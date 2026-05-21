@@ -141,26 +141,32 @@
     </div>
 
     <script>
+        //This tracks the grand total
         let grandTotal = 0;
 
+        // Function to add an order to the order list
         function addToOrder(itemType, price, itemName) {
             const inputField = document.getElementById('input-' + itemType);
             const quantity = parseInt(inputField.value);
 
+            // Stops when the user did not enter a valid number or type 0
             if (isNaN(quantity) || quantity <= 0) {
                 alert("Please enter a valid quantity!");
                 return;
             }
 
+            // Calculates the total cost for an item. Then add it to the grand total
             const itemCost = quantity * price;
             grandTotal = grandTotal + itemCost;
 
             const orderList = document.getElementById('orderList');
 
+            // Clear the "Order basket is currently empty" text when adding the very first order.
             if (grandTotal === itemCost) {
                 orderList.innerHTML = '';
             }
 
+            // This create a new HTML template for every order in a row
             const itemHTML = `
                 <div class="bg-white border border-gray-100 rounded-xl p-4 flex justify-between items-center shadow-sm">
                     <div>
@@ -174,11 +180,12 @@
                 </div>
             `;
 
-            orderList.innerHTML = orderList.innerHTML + itemHTML;
-            document.getElementById('totalDisplay').textContent = '₱' + grandTotal;
+            orderList.innerHTML = orderList.innerHTML + itemHTML;  // Add new item HTML to the list
+            document.getElementById('totalDisplay').textContent = '₱' + grandTotal; // Update grand total
             inputField.value = '';
         }
 
+        // Function to process the payment
         function processPayment() {
             if (grandTotal === 0) {
                 alert("Your basket is empty!");
@@ -188,14 +195,16 @@
             const cashInput = document.getElementById('amountPaid');
             const cashAmount = parseFloat(cashInput.value);
 
+            // Check if they paid enough money
             if (isNaN(cashAmount) || cashAmount < grandTotal) {
                 alert('Not enough balance. Please try again.');
                 return;
             }
 
-            const change = cashAmount - grandTotal;
+            const change = cashAmount - grandTotal; // Calculates change
             alert("Thanks for ordering at Cafe Deseo! Your change is ₱" + change.toFixed(2));
 
+            // Reset everything for new order
             grandTotal = 0;
             document.getElementById('totalDisplay').textContent = '₱0';
             cashInput.value = '';
